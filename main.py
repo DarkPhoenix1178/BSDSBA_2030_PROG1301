@@ -19,7 +19,7 @@ R = np.eye(3)
 positions = [pos.copy()]
 
 for _ in range(80):
-    R = R @ rotation_y(np.pi / 80)
+    R = R @ rotation_y(-np.pi / 80)
     pos = pos + R[:, 0] * (100.0 * np.pi / 80)
     positions.append(pos.copy())
 
