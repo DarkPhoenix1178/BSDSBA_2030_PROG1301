@@ -34,6 +34,10 @@ for _ in range(40):
 positions = np.array(positions)
 orientations = np.array(orientations)
 
+#creates points per trail
+trail_x1 = positions + orientations @ np.array([0.0, -8.0, 0.0])
+trail_x2 = positions + orientations @ np.array([0.0, 8.0, 0.0])
+trail_line = np.stack([trail_x1, trail_x2],axis=1).reshape(-1,3)
 
 #test line for animations
 scale = 10
@@ -54,10 +58,13 @@ points = scale * np.array([
 fig = plt.figure(figsize=(20, 15))
 edges = [(0,1), (0,2), (0,3), (0,4), (1,5), (2, 8), (3,6), (4,7)]
 ax = fig.add_subplot(111, projection='3d')
+trail, = ax.plot([], [], [], color="royalblue", lw=4, label='Half-Loop')
 real_edges = [ax.plot([], [], [], color="black", lw=4)[0] for _ in edges]
 
 # Render plot to Pygame surface
-ax.set_xlim(-100,100); ax.set_ylim(-100, 100); ax.set_zlim(0,100)
+pad = 100
+lo, hi = positions.min(axis=0) - pad, positions.max(axis=0) + pad
+ax.set_xlim(lo[0],hi[0]); ax.set_ylim(lo[1], hi[1]); ax.set_zlim(lo[2],hi[2])
 ax.plot(positions[:, 0], positions[:, 1], positions[:, 2], color='royalblue', label='Half-Loop')
 ax.legend()
 
@@ -67,6 +74,8 @@ def animate(i):
     for line, (a,b) in zip(real_edges, edges):
         line.set_data_3d(plane[[a,b],0], plane[[a,b],1], plane[[a,b],2])
 
+    trail.set_data_3d(trail_line[:2*i+1, 0], trail_line[:2*i+1, 1], trail_line[:2*i+1, 2])
+    return real_edges + [trail]
 
 ani = FuncAnimation(fig, animate, frames=len(positions), interval=20, repeat=True)
 plt.show()
