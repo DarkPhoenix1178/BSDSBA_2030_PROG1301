@@ -18,10 +18,16 @@ class Game:
         self.wind = -1.0
         self.strength = 1.0
 
-        # Fire mode: 'classic' (original DOOM wind) or 'swirl' (curling eddies)
-        # Press M to switch, [ and ] to change swirl strength
+        # Fire modes:
+        #   'classic' - original DOOM wind
+        #   'curl'    - curling eddies (heat follows a curl-noise field)
+        # Press M to switch modes, [ and ] to change swirl strength,
+        # V to show/hide the velocity arrows, S to turn sparks on/off
+        self.modes = ['classic', 'curl']
         self.mode = 'classic'
         self.swirl = 1.0
+        self.show_flow = False
+        self.sparks = False
 
         # FPS limiter
         # The screen draws 60 times per second (FPS),
@@ -45,10 +51,17 @@ class Game:
                 elif event.scancode == 79:  # RIGHT
                     self.wind += 0.1 if self.wind <= 1.9 else 0
                 elif event.key == pg.K_m:
-                    self.mode = 'swirl' if self.mode == 'classic' else 'classic'
+                    i = self.modes.index(self.mode)
+                    self.mode = self.modes[(i + 1) % len(self.modes)]
                     pg.display.set_caption(
                         f'DOOM Fire | By LT 8 and 9 | Mode: {self.mode}'
                     )
+                elif event.key == pg.K_v:
+                    self.show_flow = not self.show_flow
+                elif event.key == pg.K_s:
+                    self.sparks = not self.sparks
+                    if not self.sparks:
+                        self.fire.clear_sparks()
                 elif event.key == pg.K_LEFTBRACKET:
                     self.swirl = max(0.0, self.swirl - 0.2)
                 elif event.key == pg.K_RIGHTBRACKET:
@@ -61,16 +74,22 @@ class Game:
 
                 # Only update the fire on every 2nd frame
                 if self.frame_count % self.update_every == 0:
-                    if self.mode == 'swirl':
-                        self.fire.update_swirl(
+                    if self.mode == 'curl':
+                        self.fire.update_curl(
                             self.strength, self.wind, self.swirl
                         )
                     else:
                         self.fire.update(self.strength, self.wind)
+
+                    if self.sparks:
+                        self.fire.update_sparks(self.strength, self.wind)
                 self.frame_count += 1
 
                 colors = self.fire.get_colors()
                 self.renderer.draw(colors)
+
+                if self.show_flow and self.fire.flow_x is not None:
+                    self.renderer.draw_flow(self.fire.flow_x, self.fire.flow_y)
 
                 pg.display.flip()
                 self.clock.tick(FPS)
