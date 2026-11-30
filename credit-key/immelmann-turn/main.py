@@ -58,8 +58,6 @@ def generate_maneuver(mode):
                 positions.append(pos.copy())
         segents.append("S-turn", start, len(positions) - 1 "darkorange"))
 
-        poso=itions = np.array(positions) 
-
         pass 
     elif mode == "Barrel Roll":
         #Add code here
