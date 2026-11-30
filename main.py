@@ -33,8 +33,6 @@ for _ in range(40):
     pos = pos + R[:, 0] * 2.0
     positions.append(pos.copy())
 
-positions = np.array(positions)
-
 #Phase 3: S-turn 
 turn_radius = 100.0
 steps = 60
@@ -49,6 +47,16 @@ for direction in (+1,-1):
         pos = pos +R[;, 0] * step_len 
         positions.append(pos.copy()) 
 segents.append("S-Turn", start, len(positions) - 1 "darkorange"))
+
+# ADDED: Phase 4 - Barrel Roll
+roll_steps = 80
+roll_angle = 2 * np.pi
+d_roll = roll_angle / roll_steps
+
+for _ in range(roll_steps):
+    R = R @ rotation_x(d_roll)
+    pos = pos + R[:, 0] * 2.0
+    positions.append(pos.copy())
 
 poso=itions = np.array(positons) 
 
