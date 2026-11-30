@@ -17,6 +17,7 @@ BG_COLOR = "#0e1117"
 PANEL_COLOR = "#1c2030"
 HOVER_COLOR = "#2a3045"
 TEXT_COLOR = "#e6e6e6"
+SLIDER_COLOR = "#59627a"
 
 
 def neighbourhood_average(grid):
@@ -71,7 +72,8 @@ def main():
                  )
     ax.axis("off")
 
-    slider_color = "#59627a"
+
+
 
     # sliders for alpha, beta, and gamma
     alpha_ax = fig.add_axes([0.23, 0.25, 0.64, 0.025])
@@ -83,7 +85,7 @@ def main():
         0.0, 3.0,
         valinit=ALPHA,
         valstep=0.1,
-        color=slider_color,
+        color=SLIDER_COLOR,
         valfmt="%1.1f",
     )
 
@@ -92,7 +94,7 @@ def main():
         0.0, 3.0,
         valinit=BETA,
         valstep=0.1,
-        color=slider_color,
+        color=SLIDER_COLOR,
         valfmt="%1.1f"
     )
 
@@ -101,7 +103,7 @@ def main():
         0.0, 3.0,
         valinit=GAMMA,
         valstep=0.1,
-        color=slider_color,
+        color=SLIDER_COLOR,
         valfmt="%1.1f"
     )
 
