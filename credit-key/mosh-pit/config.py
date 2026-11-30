@@ -7,7 +7,7 @@ r0 = 1.0 #radius
 b = 1.03 #crowd-tightness multiplier
 L = b * math.sqrt(math.pi * r0 ** 2 * N) #box size
 
-#physics parameters
+#physics parameter
 epsilon = 100.0 #strength of the "don't overlap" push
 mu = 0.05 #how quickly someone returns to their preferred speed
 v0_active = 1.0 #speed of an active mosher
