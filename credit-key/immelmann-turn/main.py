@@ -39,7 +39,7 @@ def generate_maneuver(mode):
             
     elif mode == "Loop":
         # Full loop: pitch through 360 degrees
-        steps = 160
+        steps = 100
         radius = 40.0
         d_theta = 2 * np.pi / steps
 
@@ -70,7 +70,7 @@ def generate_maneuver(mode):
         step_len = turn_radius * d_theta 
 
         start = len(positions) - 1 
-        for direction _ in range(+1, -1):
+        for direction in range(+1, -1):
             for _ in range(steps): 
                 R = R @ rot_z(direction * d_theta) 
                 pos = pos +R[:, 0] * step_len 
@@ -80,13 +80,18 @@ def generate_maneuver(mode):
         pass 
     elif mode == "Barrel Roll":
         # Simplified barrel roll: combine pitching and rolling
-        steps = 160
+        steps = 100
         start_R = R.copy()
         tilt = rot_z(-np.deg2rad(25))
-
-        for i in range(1, steps + 1):
-            angle = 2 * np.pi * i / steps
-            R = start_R @ tilt @ rot_x(angle) @ tilt.T
+        #
+        # for i in range(1, steps + 1):
+        #     angle = 2 * np.pi * i / steps
+        #     R = start_R @ tilt @ rot_x(angle) @ tilt.T
+        #     pos = pos + R[:, 0] * 2.0
+        #     positions.append(pos.copy())
+        #     orientations.append(R.copy())
+        for _ in range(steps):
+            R = R @ rot_x(2 * np.pi / steps)
             pos = pos + R[:, 0] * 2.0
             positions.append(pos.copy())
             orientations.append(R.copy())
