@@ -62,22 +62,21 @@ def generate_maneuver(mode):
             positions.append(pos.copy())
             orientations.append(R.copy())
         pass
-    elif mode == "S-turn": 
-        turn_radius = 100.0 
-        steps = 60 
-        turn_angle = np.pi 
-        d_theta = turn_angle / steps 
-        step_len = turn_radius * d_theta 
+      elif mode == "S-turn":
+            turn_radius = 100.0
+            steps = 60
+            turn_angle = np.pi
+            d_theta = turn_angle / steps
+            step_len = turn_radius * d_theta
 
-        start = len(positions) - 1 
-        for direction _ in range(+1, -1):
-            for _ in range(steps): 
-                R = R @ rot_z(direction * d_theta) 
-                pos = pos +R[:, 0] * step_len 
+        for direction in range[+1,-1]:
+            for _ in range(steps):
+                R = R @ rot_z(direction * d_theta)
+                pos = pos +R[:,0] * step_len
                 positions.append(pos.copy())
-        segments.append(("S-turn", start, len(positions) - 1, "darkorange"))
+                orientations.append(R.copy())
 
-        pass 
+        pass
     elif mode == "Barrel Roll":
         # Simplified barrel roll: combine pitching and rolling
         steps = 160
@@ -150,7 +149,7 @@ def animate(i):
     return real_edges + [trail]
 
 ax_radio = plt.axes([0.03, 0.72, 0.15, 0.18], facecolor='#f0f0f0')
-radio = RadioButtons(ax_radio, ("Immelmann", "Loop", "Split-S", "Barrel Roll"))
+radio = RadioButtons(ax_radio, ("Immelmann", "Loop", "Split-S", "Barrel Roll", "S-Turn"))
 
 def select_maneuver(label):
     global positions, orientations, trail_line
