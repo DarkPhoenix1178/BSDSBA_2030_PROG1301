@@ -64,9 +64,9 @@ def generate_maneuver(mode):
         for direction _ in range(+1, -1):
             for _ in range(steps): 
                 R = R @ rot_z(direction * d_theta) 
-                pos = pos +R[;, 0] * step_len 
+                pos = pos +R[:, 0] * step_len 
                 positions.append(pos.copy())
-        segents.append("S-turn", start, len(positions) - 1 "darkorange"))
+        segments.append(("S-turn", start, len(positions) - 1, "darkorange"))
 
         pass 
     elif mode == "Barrel Roll":
