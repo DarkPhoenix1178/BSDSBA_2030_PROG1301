@@ -23,7 +23,7 @@ def generate_maneuver(mode):
     orientations = [R.copy()]
 
     if mode == "Immelmann":
-        #Phase 1: Half-Lopp Upward
+        #Phase 1: Half-Loop Upward
         for _ in range(80):
             R = R @ rot_y(-np.pi / 80)
             pos = pos + R[:, 0] * (40.0 * np.pi / 80)
@@ -53,7 +53,7 @@ def generate_maneuver(mode):
         start = len(positions) - 1 
         for direction _ in range(+1, -1):
             for _ in range(steps): 
-                R = R @ rotation_z(direction * d_theta) 
+                R = R @ rot_z(direction * d_theta) 
                 pos = pos +R[;, 0] * step_len 
                 positions.append(pos.copy())
         segents.append("S-turn", start, len(positions) - 1 "darkorange"))
