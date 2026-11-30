@@ -1,6 +1,8 @@
 import pygame as pg
+import math as m
 
 from fire import Fire
+from settings import FIRE_WIDTH, FIRE_HEIGHT, PANEL_HEIGHT
 
 STRENGTH_LABEL = "STRENGTH"
 STRENGTH_LEFT = "OFF"
@@ -14,7 +16,12 @@ LUMINOSITY_LABEL = "LUMINOSITY"
 LUMINOSITY_LEFT = "DIM"
 LUMINOSITY_RIGHT = "BRIGHT"
 
-KEYS_HINT = "[UP/DOWN] STRENGTH   [LEFT/RIGHT] WIND   [, .] LUMINOSITY"
+KEYS_HINT = (
+    "[UP/DOWN] STRENGTH   "
+    "[LEFT/RIGHT] WIND   "
+    "[, .] LUMINOSITY   "
+    "[R] RESET"
+)
 
 PLATE_TEXT_COLOR = (40, 28, 12)     
 LCD_COLOR = (255, 176, 0)          
@@ -65,44 +72,34 @@ def handle_keys():
     keys = pg.key.get_pressed()
 
     for key, amount in (
-       (pg.K_UP, STRENGTH_STEP), 
-       (pg.K_DOWN, -STRENGTH_STEP)
+        (pg.K_UP, STRENGTH_STEP),
+        (pg.K_DOWN, -STRENGTH_STEP)
     ):
         was_down = _keys_before.get(key, False)
-       
+
         if keys[key] and not was_down:
             STRENGTH["value"] = round(
-               STRENGTH["value"] + amount, 2
+                STRENGTH["value"] + amount, 2
             )
             clamp(STRENGTH)
-           
+
         _keys_before[key] = keys[key]
 
-  if keys[pg.K_LEFT]:
+    if keys[pg.K_LEFT]:
         WIND["value"] -= WIND_SPEED
-       
+
     if keys[pg.K_RIGHT]:
         WIND["value"] += WIND_SPEED
-       
+
     clamp(WIND)
 
     if keys[pg.K_COMMA]:
         LUMINOSITY["value"] -= LIGHT_SPEED
-       
+
     if keys[pg.K_PERIOD]:
         LUMINOSITY["value"] += LIGHT_SPEED
-       
-    clamp(LUMINOSITY)
 
-from settings import FIRE_WIDTH, FIRE_HEIGHT, PANEL_HEIGHT
-from words import (
-    STRENGTH_LABEL, STRENGTH_LEFT, STRENGTH_RIGHT,
-    WIND_LABEL, WIND_LEFT, WIND_RIGHT,
-    LUMINOSITY_LABEL, LUMINOSITY_LEFT, LUMINOSITY_RIGHT,
-    KEYS_HINT, PLATE_TEXT_COLOR, LCD_COLOR, SCALE_COLOR,
-    draw_words, words_width,
-)
-from controls import STRENGTH, WIND, LUMINOSITY, handle_keys
+    clamp(LUMINOSITY)
 
 PANEL_TOP = FIRE_HEIGHT
 
