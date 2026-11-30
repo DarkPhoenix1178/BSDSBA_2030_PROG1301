@@ -119,12 +119,11 @@ ax.legend(loc="upper right")
 
 #animation per frame
 def animate(i):
-    idx = i % len(positions)
-    plane = (orientations[idx] @ points.T).T + positions[idx]
+    plane = (orientations[i] @ points.T).T + positions[i]
     for line, (a,b) in zip(real_edges, edges):
         line.set_data_3d(plane[[a,b],0], plane[[a,b],1], plane[[a,b],2])
 
-    trail.set_data_3d(trail_line[:2*idx+1, 0], trail_line[:2*idx+1, 1], trail_line[:2*idx+1, 2])
+    trail.set_data_3d(trail_line[:2*i+1, 0], trail_line[:2*i+1, 1], trail_line[:2*i+1, 2])
     return real_edges + [trail]
 
 ax_radio = plt.axes([0.03, 0.72, 0.15, 0.18], facecolor='#f0f0f0')
@@ -139,7 +138,7 @@ def select_maneuver(label):
     path_line.set_label(label)
     ax.legend(loc="upper right")
 
-    ani.frame_seq = ani_new_frame_seq()
+    ani.frame_seq = ani.new_frame_seq()
     fig.canvas.draw_idle()
 
 radio.on_clicked(select_maneuver)
