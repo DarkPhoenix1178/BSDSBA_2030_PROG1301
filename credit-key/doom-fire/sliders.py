@@ -4,6 +4,8 @@ import math as m
 from fire import Fire
 from settings import FIRE_WIDTH, FIRE_HEIGHT, PANEL_HEIGHT
 
+# words
+
 STRENGTH_LABEL = "STRENGTH"
 STRENGTH_LEFT = "OFF"
 STRENGTH_RIGHT = "FULL"
@@ -51,6 +53,7 @@ def draw_words(screen, text, x, y, size, color, center=False, right=False):
 def words_width(text, size):
     return get_fonts()[size].size(text)[0]
 
+# controls
 
 STRENGTH = {"value": 1.0, "min": 0.0, "max": 1.0}
 WIND = {"value": -1.0, "min": -2.0, "max": 2.0}
@@ -100,6 +103,8 @@ def handle_keys():
         LUMINOSITY["value"] += LIGHT_SPEED
 
     clamp(LUMINOSITY)
+
+# sliders
 
 PANEL_TOP = FIRE_HEIGHT
 
