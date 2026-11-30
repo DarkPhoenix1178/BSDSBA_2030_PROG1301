@@ -57,7 +57,6 @@ def main():
     ax = fig.add_axes([0.17,0.34,0.66,0.59])
     ax.set_facecolor(BG_COLOR)
 
-   # bicubic blends neighbouring cells so zooming in looks smooth, not boxy
     image = ax.imshow(
         np.dstack((a, b, c)),
         interpolation="bicubic"
