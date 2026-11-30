@@ -7,7 +7,7 @@ r0 = 1.0 #radius
 b = 1.03 #crowd-tightness multiplier
 L = b * math.sqrt(math.pi * r0 ** 2 * N) #box size
 
-#physics parameter
+#physics parameters
 epsilon = 100.0 #strength of the "don't overlap" push
 mu = 0.05 #how quickly someone returns to their preferred speed
 v0_active = 1.0 #speed of an active mosher
@@ -19,7 +19,7 @@ dt = 0.05 #delta time
 #display
 window_size = 800
 scale = window_size / L
-fps = 60
+fps = 60 #frames
 
 white = (255, 255, 255) #bg color
 light_pink = (255, 200, 200) #passive_mosher
