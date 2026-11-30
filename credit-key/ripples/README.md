@@ -11,7 +11,7 @@ pip install -r requirements.txt
 jupyter lab ripples.ipynb
 ```
 
-Everything runs top to bottom in about fifteen seconds. The interactive panel needs `ipywidgets`, which ships with JupyterLab and Colab. If it is missing, that cell falls back to a scripted run and tells you the install line.
+Everything runs top to bottom in about fifteen seconds. The animated and interactive cells need `ipywidgets` and `ipympl` (both in `requirements.txt`). If `ipywidgets` is missing, the interactive panel falls back to a scripted run and tells you the install line.
 
 ## The model
 
