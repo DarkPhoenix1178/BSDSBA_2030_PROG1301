@@ -38,7 +38,16 @@ def generate_maneuver(mode):
             orientations.append(R.copy())
             
     elif mode == "Loop":
-        #Add code here
+        # Full loop: pitch through 360 degrees
+        steps = 160
+        radius = 40.0
+        d_theta = 2 * np.pi / steps
+
+        for _ in range(steps):
+            R = R @ rot_y(-d_theta)
+            pos = pos + R[:, 0] * (radius * d_theta)
+            positions.append(pos.copy())
+            orientations.append(R.copy())
         pass
     elif mode == "Split-S":
         for _ in range(40):
@@ -70,7 +79,17 @@ def generate_maneuver(mode):
 
         pass 
     elif mode == "Barrel Roll":
-        #Add code here
+        # Simplified barrel roll: combine pitching and rolling
+        steps = 160
+        start_R = R.copy()
+        tilt = rot_z(-np.deg2rad(25))
+
+        for i in range(1, steps + 1):
+            angle = 2 * np.pi * i / steps
+            R = start_R @ tilt @ rot_x(angle) @ tilt.T
+            pos = pos + R[:, 0] * 2.0
+            positions.append(pos.copy())
+            orientations.append(R.copy())
         pass
 
     positions = np.array(positions)
@@ -107,6 +126,10 @@ positions, orientations, trail_line = generate_maneuver(current_mode)
 fig = plt.figure(figsize=(20, 15))
 edges = [(0,1), (0,2), (0,3), (0,4), (1,5), (2, 8), (3,6), (4,7)]
 ax = fig.add_subplot(111, projection='3d')
+ax.set_xlabel("X position")
+ax.set_ylabel("Y position")
+ax.set_zlabel("Altitude (Z)")
+ax.set_title("Aircraft Maneuvers")
 trail, = ax.plot([], [], [], color="royalblue", lw=4)
 path_line, = ax.plot(positions[:, 0], positions[:, 1], positions[:, 2], color='royalblue', label=current_mode)
 real_edges = [ax.plot([], [], [], color="black", lw=4)[0] for _ in edges]
