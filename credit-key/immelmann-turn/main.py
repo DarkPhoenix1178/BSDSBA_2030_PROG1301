@@ -11,6 +11,10 @@ def rot_y(theta):
     c, s = np.cos(theta), np.sin(theta)
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
+def rot_z(theta): 
+    c, s = np.cos(theta), np.sin(theta)
+    return np.array ([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
 def generate_maneuver(mode):
     # Phase 1: Half-Loop
     pos = np.array([0.0, 0.0, 0.0])
@@ -39,6 +43,24 @@ def generate_maneuver(mode):
     elif mode == "Split-S":
         #Add code here
         pass
+    elif mode == "S-turn": 
+        turn_radius = 100.0 
+        steps = 60 
+        turn_angle = np.pi 
+        d_theta = turn_angle / steps 
+        step_len = turn_radius * d_theta 
+
+        start = len(positions) - 1 
+        for direction _ in range(+1, -1):
+            for _ in range(steps): 
+                R = R @ rotation_z(direction * d_theta) 
+                pos = pos +R[;, 0] * step_len 
+                positions.append(pos.copy())
+        segents.append("S-turn", start, len(positions) - 1 "darkorange"))
+
+        poso=itions = np.array(positions) 
+
+        pass 
     elif mode == "Barrel Roll":
         #Add code here
         pass
