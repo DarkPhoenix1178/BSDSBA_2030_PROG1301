@@ -16,6 +16,7 @@ class Game:
         self.running = True
         self.wind = -1.0
         self.strength = 1.0
+        self.luminosity = 1.0  # 1.0 = normal brightness
 
         # FPS limiter
         # The screen draws 60 times per second (FPS),
@@ -33,11 +34,20 @@ class Game:
                 if event.scancode == 82:  # UP
                     self.strength += 0.1 if self.strength <= 0.9 else 0
                 elif event.scancode == 81:  # DOWN
-                    self.strength -= 0.1 if self.strength > 0 else 0
+                    self.strength -= 0.1 if self.strength >= 0 else 0
                 elif event.scancode == 80:  # LEFT
                     self.wind -= 0.1 if self.wind >= -1.9 else 0
                 elif event.scancode == 79:  # RIGHT
                     self.wind += 0.1 if self.wind <= 1.9 else 0
+
+                # Luminosity: W = brighter, S = darker
+                # Range is 0.1 (very dark) to 2.0 (very bright)
+                elif event.key == pg.K_w:
+                    if self.luminosity < 2.0:
+                        self.luminosity = round(self.luminosity + 0.1, 1)
+                elif event.key == pg.K_s:
+                    if self.luminosity > 0.1:
+                        self.luminosity = round(self.luminosity - 0.1, 1)
 
     def run(self):
         try:
@@ -49,7 +59,7 @@ class Game:
                     self.fire.update(self.strength, self.wind)
                 self.frame_count += 1
 
-                colors = self.fire.get_colors()
+                colors = self.fire.get_colors(self.luminosity)
                 self.renderer.draw(colors)
 
                 pg.display.flip()
