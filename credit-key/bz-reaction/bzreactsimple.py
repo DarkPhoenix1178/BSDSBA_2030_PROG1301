@@ -45,14 +45,12 @@ def step(a, b, c, alpha, beta, gamma):
             np.clip(new_c, 0, 1))
 
 
-
-
 def main():
     """This part is the visualization and dstack so A represents as Red, B as green, and C as blue"""
     rng = np.random.default_rng()
     a, b, c = rng.random((3, GRID_SIZE, GRID_SIZE))
 
-    fig = plt.figure(figsize=(8, 9), facecolor=BG_COLOR)
+    fig = plt.figure(figsize=(7, 7.5), facecolor=BG_COLOR)
 
     ax = fig.add_axes([0.17,0.34,0.66,0.59])
     ax.set_facecolor(BG_COLOR)
@@ -129,21 +127,38 @@ def main():
     def toggle(_event):
         nonlocal running
         running = not running
-        button.label.set_text("Pause" if running else "Start")
+        pause_button.label.set_text("Pause" if running else "Start")
         fig.canvas.draw_idle()
 
-    button_ax = fig.add_axes([0.41, 0.035, 0.18, 0.055])
+    def reset(_event):
+        nonlocal a, b, c
+        a, b, c = rng.random((3, GRID_SIZE, GRID_SIZE))
+        image.set_data(np.dstack((a, b, c)))
+        fig.canvas.draw_idle()
 
-    button = Button(
-        button_ax,
-        "Pause",
-        color=PANEL_COLOR,
-        hovercolor=HOVER_COLOR
-    )
+    button_w, button_h, gap, y = 0.16, 0.055, 0.03, 0.035
+    left = 0.5 - (2 * button_w + gap) / 2
 
-    button.label.set_color(TEXT_COLOR)
-    button.label.set_fontweight("bold")
-    button.on_clicked(toggle)
+    pause_ax = fig.add_axes([left, y, button_w, button_h])
+    reset_ax = fig.add_axes([left + button_w + gap, y, button_w, button_h])
+
+    pause_button = Button(pause_ax, "Pause", color=PANEL_COLOR, hovercolor=HOVER_COLOR)
+    reset_button = Button(reset_ax, "Reset", color=PANEL_COLOR, hovercolor=HOVER_COLOR)
+
+    for button in (pause_button, reset_button):
+        button.label.set_color(TEXT_COLOR)
+        button.label.set_fontweight("bold")
+
+    pause_button.on_clicked(toggle)
+    reset_button.on_clicked(reset)
+
+    def on_key(event):
+        if event.key == " ":
+            toggle(None)
+        elif event.key == "r":
+            reset(None)
+
+    fig.canvas.mpl_connect("key_press_event", on_key)
 
     _anim = FuncAnimation(
         fig,
@@ -153,8 +168,16 @@ def main():
         cache_frame_data=False
     )
 
+    fig.text(
+        0.5, 0.01,
+        "Space: Pause/Start      R: reset    ",
+        ha="center",
+        color="#8a92a8",
+        fontsize=9
+    )
+
     plt.show()
 
-hh
+
 if __name__ == "__main__":
     main()
