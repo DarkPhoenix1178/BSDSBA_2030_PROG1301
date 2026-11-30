@@ -41,7 +41,17 @@ def generate_maneuver(mode):
         #Add code here
         pass
     elif mode == "Split-S":
-        #Add code here
+        for _ in range(40):
+            R = R @ rot_x(np.pi / 40)
+            pos = pos - R[:, 0] * 2.0
+            positions.append(pos.copy())
+            orientations.append(R.copy())
+
+        for _ in range(80):
+            R = R @ rot_y(np.pi / 80)
+            pos = pos + R[:, 0] * (40.0 * np.pi / 80)
+            positions.append(pos.copy())
+            orientations.append(R.copy())
         pass
     elif mode == "S-turn": 
         turn_radius = 100.0 
