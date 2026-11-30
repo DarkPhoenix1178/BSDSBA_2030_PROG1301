@@ -18,8 +18,9 @@ PANEL_COLOR = "#1c2030"
 HOVER_COLOR = "#2a3045"
 TEXT_COLOR = "#e6e6e6"
 
-def neighbourhood_average(grid): 
-    """this one basically just averages with the 8 neighbors(9 cells in total)""" 
+
+def neighbourhood_average(grid):
+    """averages with the 8 neighbors (9 cells in total)"""
     total = np.zeros_like(grid)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
@@ -29,8 +30,8 @@ def neighbourhood_average(grid):
 
 def step(a, b, c, alpha, beta, gamma):
     """
-    This function does two things, it spreads the chemicals A, B, and C
-    and it also does the reaction so whoever wins grows and the other two shrinks
+    This function spreads chemicals A, B, and C, and
+    does the reaction so whoever wins grows while others shrinks
     """
     a_avg = neighbourhood_average(a)
     b_avg = neighbourhood_average(b)
@@ -46,13 +47,16 @@ def step(a, b, c, alpha, beta, gamma):
 
 
 def main():
-    """This part is the visualization and dstack so A represents as Red, B as green, and C as blue"""
+    """
+    visualization & dstack so A represents
+    as Red, B as green, and C as blue
+    """
     rng = np.random.default_rng()
     a, b, c = rng.random((3, GRID_SIZE, GRID_SIZE))
 
     fig = plt.figure(figsize=(7, 7.5), facecolor=BG_COLOR)
 
-    ax = fig.add_axes([0.17,0.34,0.66,0.59])
+    ax = fig.add_axes([0.17, 0.34, 0.66, 0.59])
     ax.set_facecolor(BG_COLOR)
 
     image = ax.imshow(
@@ -69,7 +73,7 @@ def main():
 
     slider_color = "#59627a"
 
-    #sliders for alpha, beta, and gamma
+    # sliders for alpha, beta, and gamma
     alpha_ax = fig.add_axes([0.23, 0.25, 0.64, 0.025])
     beta_ax = fig.add_axes([0.23, 0.19, 0.64, 0.025])
     gamma_ax = fig.add_axes([0.23, 0.13, 0.64, 0.025])
@@ -110,7 +114,6 @@ def main():
 
     running = True
 
-
     def update(_frame):
         """It just updates the image"""
         nonlocal a, b, c
@@ -124,7 +127,7 @@ def main():
             image.set_data(np.dstack((a, b, c)))
         return (image,)
 
-    def toggle(_event):
+    def pause(_event):
         nonlocal running
         running = not running
         pause_button.label.set_text("Pause" if running else "Start")
@@ -142,19 +145,27 @@ def main():
     pause_ax = fig.add_axes([left, y, button_w, button_h])
     reset_ax = fig.add_axes([left + button_w + gap, y, button_w, button_h])
 
-    pause_button = Button(pause_ax, "Pause", color=PANEL_COLOR, hovercolor=HOVER_COLOR)
-    reset_button = Button(reset_ax, "Reset", color=PANEL_COLOR, hovercolor=HOVER_COLOR)
+    pause_button = Button(
+        pause_ax, "Pause",
+        color=PANEL_COLOR,
+        hovercolor=HOVER_COLOR
+    )
+    reset_button = Button(
+        reset_ax, "Reset",
+        color=PANEL_COLOR,
+        hovercolor=HOVER_COLOR
+    )
 
     for button in (pause_button, reset_button):
         button.label.set_color(TEXT_COLOR)
         button.label.set_fontweight("bold")
 
-    pause_button.on_clicked(toggle)
+    pause_button.on_clicked(pause)
     reset_button.on_clicked(reset)
 
     def on_key(event):
         if event.key == " ":
-            toggle(None)
+            pause(None)
         elif event.key == "r":
             reset(None)
 
