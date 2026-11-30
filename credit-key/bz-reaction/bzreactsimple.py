@@ -28,8 +28,10 @@ def neighbourhood_average(grid):
 
 
 def step(a, b, c, alpha, beta, gamma):
-    """This function does two things, it spreads the chemicals A, B, and C"""
-    """and it also does the reaction so whoever wins grows and the other two shrinks"""
+    """
+    This function does two things, it spreads the chemicals A, B, and C
+    and it also does the reaction so whoever wins grows and the other two shrinks
+    """
     a_avg = neighbourhood_average(a)
     b_avg = neighbourhood_average(b)
     c_avg = neighbourhood_average(c)
