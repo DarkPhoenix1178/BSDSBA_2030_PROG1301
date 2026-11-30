@@ -19,7 +19,7 @@ HOVER_COLOR = "#2a3045"
 TEXT_COLOR = "#e6e6e6"
 
 def neighbourhood_average(grid): 
-    """"this one basically just averages with the 8 neighbors(9 cells in total)""" 
+    """this one basically just averages with the 8 neighbors(9 cells in total)""" 
     total = np.zeros_like(grid)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
