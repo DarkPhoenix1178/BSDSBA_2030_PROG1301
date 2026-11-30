@@ -7,7 +7,7 @@ from sliders import draw_sliders
 
 
 class Renderer:
-    # 🆕 NEW: Centralized background color
+    # Centralized background color
     BACKGROUND_COLOR = (18, 19, 24)
 
     def __init__(self, screen):
@@ -17,7 +17,7 @@ class Renderer:
         self.title_font = pg.font.Font(None, 28)
 
     def draw(self, colors):
-        # 🔄 CHANGED: Use centralized background color
+        # CHANGED: Use centralized background color
         self.screen.fill(self.BACKGROUND_COLOR)
 
         surface = pg.surfarray.make_surface(
@@ -30,10 +30,10 @@ class Renderer:
 
         self.screen.blit(surface, (0, 0))
 
-        # 🆕 NEW: Draw sliders
+        # Draw sliders
         draw_sliders(self.screen)
 
-        # 🆕 NEW: Draw title
+        # Draw title
         title = self.title_font.render(
             "Fire Simulation", True, (255, 255, 255)
         )
