@@ -310,7 +310,7 @@ def fire_color(heat):
     )
 
 
-def draw_fire_gradient(screen, fill, slider):
+def gradient_animation(screen, fill, slider):
 
     if slider["label"] == WIND_LABEL:
         intensity = abs(WIND["value"]) / WIND["max"]
@@ -329,7 +329,7 @@ def draw_fire_gradient(screen, fill, slider):
             m.sin(px * 0.12 - _frame * speed * 0.6) + 1
         ) / 2
 
-        heat = intensity * (
+        overall_wave = intensity * (
             0.35 + wave1 * 0.45 + wave2 * 0.20
         )
 
