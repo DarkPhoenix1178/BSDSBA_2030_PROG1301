@@ -333,7 +333,7 @@ def gradient_animation(screen, fill, slider):
             0.35 + wave1 * 0.45 + wave2 * 0.20
         )
 
-        color = fire_color(heat)
+        color = fire_color(overall_wave)
 
         pg.draw.line(
             screen,
