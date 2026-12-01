@@ -46,7 +46,7 @@ for direction in (+1,-1):
         R = R @ rotation_z(direction * d_theta) 
         pos = pos +R[;, 0] * step_len 
         positions.append(pos.copy()) 
-segents.append("S-Turn", start, len(positions) - 1 "darkorange"))
+segments.append("S-Turn", start, len(positions) - 1 "darkorange")
 
 # ADDED: Phase 4 - Barrel Roll
 roll_steps = 80
@@ -58,7 +58,7 @@ for _ in range(roll_steps):
     pos = pos + R[:, 0] * 2.0
     positions.append(pos.copy())
 
-poso=itions = np.array(positons) 
+positions = np.array(positons) 
 
 # Render plot to Pygame surface
 fig = plt.figure(figsize=(8, 6))
@@ -89,17 +89,17 @@ while True:
             pygame.quit()
             sys.exit()
 
-    elif event.type == pygame.KEYDOWN: 
-        if event.key == pygame.K_SPACE:
+        elif event.type == pygame.KEYDOWN: 
+            if event.key == pygame.K_SPACE:
             paused = not paused 
-        if event.key == pygame.K_r: 
+            if event.key == pygame.K_r: 
             time = 0 
         
-    if not paused: 
-        time += dt
-    h, m, s = int(time // 3600), int(time % 3600 // 60), int(time % 60)
-
-    screen.fill((30, 30, 30))
-    screen.blit(plot_surf, (500, 300))
-    screen.blit(font.render(f"{h:02}:{m:02}:{s:02}", True, "white"), (10, 10))
-    pygame.display.flip()
+        if not paused: 
+            time += dt
+        h, m, s = int(time // 3600), int(time % 3600 // 60), int(time % 60)
+    
+        screen.fill((30, 30, 30))
+        screen.blit(plot_surf, (500, 300))
+        screen.blit(font.render(f"{h:02}:{m:02}:{s:02}", True, "white"), (10, 10))
+        pygame.display.flip()
